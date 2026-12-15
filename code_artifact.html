@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duanngporn Somsrikaew — ประวัติส่วนตัว (CV / Resume)</title>
+  <!-- นำเข้า Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- นำเข้า Google Fonts: Plus Jakarta Sans & Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // ตั้งค่า Tailwind ให้รองรับ Dark Mode แบบ Class และชุดฟอนต์หลัก
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Plus Jakarta Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Prompt', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* การเคลื่อนไหวของแถบระดับทักษะและการเปลี่ยนธีมที่นุ่มนวล */
+    .skill-bar-fill {
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* การตั้งค่าเฉพาะสำหรับการพิมพ์และบันทึกเป็น PDF ขนาด A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: flex !important;
+      }
+      .cv-wrapper {
+        box-shadow: none !important;
+        border: 1px solid #fbcfe8 !important;
+        border-radius: 16px !important;
+        max-width: 100% !important;
+        flex-direction: row !important;
+      }
+      .pink-sidebar {
+        width: 280px !important;
+        background-color: #fce7f3 !important;
+        border-bottom: none !important;
+        border-right: 1px solid #fbcfe8 !important;
+        padding: 20px !important;
+      }
+      .main-content {
+        padding: 20px !important;
+      }
+      .project-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FDF2F8] dark:bg-[#190B14] text-slate-800 dark:text-pink-50 min-h-screen py-6 sm:py-10 px-4 sm:px-6 transition-colors duration-300 antialiased">
+
+  <!-- คอนเทนเนอร์หลักขนาดสูงสุด 1060px จัดกึ่งกลาง -->
+  <div class="max-w-[1060px] mx-auto">
+
+    <!-- ================= 1. แถบเครื่องมือด้านบนขวา (Top Floating Action Toolbar) ================= -->
+    <div class="no-print flex flex-wrap items-center justify-end gap-2.5 mb-5">
+      <!-- ปุ่มตั้งค่า (Settings - ข้างในมีเปลี่ยนรูปโปรไฟล์อยู่ด้านบนสุด) -->
+      <button id="btnOpenSettings" type="button" onclick="openSettingsModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-[#2A1322] text-[#9D174D] dark:text-pink-200 border border-[#FBCFE8] dark:border-pink-800/70 shadow-xs hover:bg-pink-50 dark:hover:bg-pink-950/60 transition cursor-pointer">
+        <span>⚙️</span>
+        <span data-th="ตั้งค่า" data-en="Settings">ตั้งค่า</span>
+      </button>
+
+      <!-- ปุ่มแชร์ (Share - คัดลอกข้อมูลสรุปโปรไฟล์พร้อม Toast แจ้งเตือน) -->
+      <button type="button" onclick="shareProfile()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-white dark:bg-[#2A1322] text-slate-700 dark:text-pink-100 border border-[#FBCFE8] dark:border-pink-800/70 shadow-xs hover:bg-pink-50 dark:hover:bg-pink-950/60 transition cursor-pointer">
+        <span>🔗</span>
+        <span data-th="แชร์" data-en="Share">แชร์</span>
+      </button>
+
+      <!-- ปุ่มพิมพ์ / บันทึกเป็น PDF -->
+      <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-[#DB2777] via-[#E11D48] to-[#EC4899] hover:from-[#BE185D] hover:to-[#DB2777] text-white shadow-sm shadow-pink-500/25 transition cursor-pointer">
+        <span>🖨️</span>
+        <span data-th="พิมพ์ / บันทึกเป็น PDF" data-en="Print / Save as PDF">พิมพ์ / บันทึกเป็น PDF</span>
+      </button>
+    </div>
+
+    <!-- ================= การ์ดเรซูเม่หลัก 2 คอลัมน์ ================= -->
+    <main class="cv-wrapper bg-white dark:bg-[#22101B] rounded-3xl shadow-xl shadow-pink-900/5 dark:shadow-black/40 border border-[#FBCFE8] dark:border-pink-900/60 overflow-hidden flex flex-col md:flex-row">
+
+      <!-- ================= 2. คอลัมน์ซ้าย: Pink Pastel Sidebar (~320px) ================= -->
+      <aside class="pink-sidebar w-full md:w-[320px] shrink-0 bg-[#FCE7F3] dark:bg-[#2D1424] p-7 sm:p-8 flex flex-col items-center text-center border-b md:border-b-0 md:border-r border-[#FBCFE8] dark:border-pink-900/50">
+
+        <!-- กรอบรูปโปรไฟล์วงกลม (คลิกเพื่อเปิดหน้าต่างตั้งค่าเปลี่ยนรูปได้) -->
+        <div class="relative group mb-5">
+          <div onclick="openSettingsModal()" class="w-32 h-32 rounded-full bg-white dark:bg-[#3B182F] p-1.5 shadow-md shadow-pink-300/45 dark:shadow-black/40 cursor-pointer overflow-hidden ring-2 ring-[#F472B6]/60 transition transform group-hover:scale-105" title="คลิกเพื่อตั้งค่าหรือเปลี่ยนรูปโปรไฟล์">
+            <!-- รูปโปรไฟล์เมื่อผู้ใช้อัปโหลด -->
+            <img id="avatarPreview" src="" alt="Ms. Duanngporn Somsrikaew" class="hidden w-full h-full object-cover rounded-full" />
+            <!-- โลโก้อักษรย่อ DS ค่าเริ่มต้น -->
+            <div id="defaultAvatar" class="w-full h-full rounded-full bg-gradient-to-br from-[#FCE7F3] via-[#FBCFE8] to-[#F9A8D4] dark:from-[#4A1C38] dark:to-[#2D1424] flex flex-col items-center justify-center border border-pink-200/80 dark:border-pink-700/60">
+              <span class="font-display text-3xl font-extrabold tracking-wider text-[#9D174D] dark:text-pink-200">DS</span>
+              <span class="text-[9px] font-mono uppercase tracking-widest text-[#BE185D]/80 dark:text-pink-300/75 mt-0.5">DEV CV</span>
+            </div>
+          </div>
+          <!-- ปุ่มลัดเปิดหน้าต่างเปลี่ยนรูป -->
+          <button type="button" onclick="openSettingsModal()" class="no-print absolute -bottom-1 right-0 bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-[#FBCFE8] dark:border-pink-700 shadow-xs group-hover:scale-105 transition cursor-pointer">
+            📷 เปลี่ยนรูป
+          </button>
+          <input type="file" id="avatarUpload" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+        </div>
+
+        <!-- ชื่อภาษาอังกฤษ -->
+        <h1 class="font-display text-xl font-bold text-[#831843] dark:text-pink-300 tracking-tight leading-snug">
+          Ms. Duanngporn Somsrikaew
+        </h1>
+
+        <!-- ชื่อภาษาไทยและชื่อเล่น -->
+        <p class="text-sm font-medium text-slate-700 dark:text-pink-100 mt-1" data-th="นางสาว ดวงพร โสมศรีแก้ว (ข้าวปุ้น)" data-en="Ms. Duanngporn Somsrikaew (Khao Pun)">
+          นางสาว ดวงพร โสมศรีแก้ว (ข้าวปุ้น)
+        </p>
+
+        <!-- ตำแหน่ง / สาขาที่เรียน -->
+        <p class="text-xs font-semibold text-[#9D174D] dark:text-pink-300 mt-1.5 leading-relaxed" data-th="นักศึกษาสาขาวิทยาการคอมพิวเตอร์ (ชั้นปีที่ 3) | Aspiring Software Developer" data-en="3rd-Year Computer Science Student | Aspiring Software Developer">
+          นักศึกษาสาขาวิทยาการคอมพิวเตอร์ (ชั้นปีที่ 3) | Aspiring Software Developer
+        </p>
+
+        <!-- ป้ายคติประจำใจ -->
+        <div class="mt-4 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-[#3B182F]/80 border border-[#FBCFE8] dark:border-pink-800/70 text-[11px] font-medium text-[#9D174D] dark:text-pink-200 shadow-2xs">
+          ✨ <span data-th="“สู้เพื่อแม่ แพ้ไม่ได้”" data-en="“Fight for Mom, Failure is Not an Option”">“สู้เพื่อแม่ แพ้ไม่ได้”</span>
+        </div>
+
+        <!-- เส้นคั่นบาง -->
+        <div class="w-full border-t border-[#FBCFE8] dark:border-pink-800/60 my-6"></div>
+
+        <!-- ข้อมูลติดต่อ (งดเลขบัตรประชาชน เบอร์โทร และที่อยู่บ้าน เพื่อความปลอดภัย) -->
+        <ul class="w-full space-y-3.5 text-left text-xs text-slate-700 dark:text-pink-100">
+          <!-- อีเมลพร้อมปุ่ม One-Click Copy -->
+          <li class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="w-3 h-3 rounded-full bg-[#EC4899] shrink-0 mt-1 shadow-2xs"></span>
+              <span class="break-all leading-relaxed">
+                <strong class="font-semibold text-slate-800 dark:text-pink-200">Email:</strong>
+                <span id="emailValue">duanngporn.s@rmutt.ac.th</span>
+              </span>
+            </div>
+            <button type="button" onclick="copyEmail()" class="no-print shrink-0 px-2 py-0.5 rounded-md text-[10px] font-medium bg-white/90 dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-700 hover:bg-pink-200 dark:hover:bg-pink-900 transition cursor-pointer" title="คัดลอกอีเมล">
+              📋 <span data-th="คัดลอก" data-en="Copy">คัดลอก</span>
+            </button>
+          </li>
+
+          <!-- GitHub -->
+          <li class="flex items-start gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-[#3B82F6] shrink-0 mt-1 shadow-2xs"></span>
+            <span class="break-all leading-relaxed">
+              <strong class="font-semibold text-slate-800 dark:text-pink-200">GitHub:</strong> github.com/duanngporn-s
+            </span>
+          </li>
+
+          <!-- สถานศึกษา -->
+          <li class="flex items-start gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-[#10B981] shrink-0 mt-1 shadow-2xs"></span>
+            <span class="leading-relaxed">
+              <strong class="font-semibold text-slate-800 dark:text-pink-200" data-th="สถานศึกษา:" data-en="Institution:">สถานศึกษา:</strong>
+              <span data-th="มทร.ธัญบุรี (คลองหก)" data-en="RMUTT (Khlong Hok)">มทร.ธัญบุรี (คลองหก)</span>
+            </span>
+          </li>
+        </ul>
+
+        <!-- QR Code สำหรับโหมดพิมพ์เอกสาร A4 (แสดงเฉพาะเมื่อกด Print / PDF) -->
+        <div class="print-only hidden mt-auto pt-6 w-full flex-col items-center border-t border-[#FBCFE8]">
+          <div class="bg-white p-2 rounded-xl border border-pink-200 flex items-center gap-2.5">
+            <svg class="w-12 h-12 text-[#831843]" viewBox="0 0 36 36" fill="currentColor">
+              <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm10-26h2v4h-2V2zm4 2h2v4h-2V4zm-4 6h4v2h-4v-2zm-2 4h6v2h-6v-2zm-10 4h4v2H4v-2zm6 0h6v2h-6v-2zm8 0h4v4h-4v-4zm6 2h6v2h-6v-2zm-14 4h2v6h-2v-6zm4 2h4v2h-4v-2zm6 0h2v4h-2v-4zm4 2h4v2h-4v-2zm-4 4h6v2h-6v-2z"/>
+            </svg>
+            <div class="text-left">
+              <p class="text-[9px] font-bold text-[#831843] uppercase">Interactive Web CV</p>
+              <p class="text-[8px] text-slate-600 leading-tight">สแกนเพื่อดูพอร์ตโฟลิโอและรายละเอียดผลงานฉบับเต็ม</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ================= 3. คอลัมน์ขวา: Main Content การ์ดสีขาวสะอาด ================= -->
+      <div class="main-content flex-1 p-7 sm:p-9 space-y-7">
+
+        <!-- ส่วนที่ 1: การศึกษา & ใบรับรอง (Education & Certifications) -->
+        <section>
+          <h2 class="font-display text-base font-bold text-[#9D174D] dark:text-pink-400 pb-2 border-b border-pink-100 dark:border-pink-900/60" data-th="การศึกษา & ใบรับรอง" data-en="Education & Certifications">
+            การศึกษา & ใบรับรอง
+          </h2>
+
+          <div class="mt-3.5 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <!-- ประวัติการศึกษา -->
+            <div class="space-y-3">
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-sm" data-th="ปริญญาตรี สาขาวิทยาการคอมพิวเตอร์ (ชั้นปีที่ 3)" data-en="B.Sc. in Computer Science (3rd Year)">
+                  ปริญญาตรี สาขาวิทยาการคอมพิวเตอร์ (ชั้นปีที่ 3)
+                </h3>
+                <p class="text-slate-600 dark:text-pink-100/85 mt-0.5 text-xs" data-th="คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)" data-en="Faculty of Science and Technology, Rajamangala University of Technology Thanyaburi (RMUTT)">
+                  คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-dashed border-pink-100 dark:border-pink-900/50">
+                <h4 class="font-semibold text-slate-800 dark:text-pink-100 text-xs" data-th="ระดับมัธยมศึกษา" data-en="High School Education">
+                  ระดับมัธยมศึกษา
+                </h4>
+                <p class="text-slate-600 dark:text-pink-100/80 text-xs mt-0.5" data-th="โรงเรียนเบญจมราชานุสรณ์" data-en="Benjamarachanuson School">
+                  โรงเรียนเบญจมราชานุสรณ์
+                </p>
+              </div>
+            </div>
+
+            <!-- ใบรับรองและรางวัล -->
+            <div class="space-y-2 text-xs">
+              <div class="flex items-start gap-2 p-2.5 rounded-xl bg-[#FFF1F2]/75 dark:bg-[#2A1322] border border-[#FBCFE8]/80 dark:border-pink-900/50">
+                <span class="text-sm leading-none mt-0.5">🏅</span>
+                <div>
+                  <p class="font-semibold text-[#831843] dark:text-pink-300">Certiport: Generative AI Foundations</p>
+                  <p class="text-[11px] text-slate-500 dark:text-pink-200/70" data-th="ใบรับรองมาตรฐานความรู้พื้นฐานด้าน Generative AI" data-en="Certified in Generative AI Foundations">ใบรับรองมาตรฐานความรู้พื้นฐานด้าน Generative AI</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-2 p-2.5 rounded-xl bg-[#FFF1F2]/75 dark:bg-[#2A1322] border border-[#FBCFE8]/80 dark:border-pink-900/50">
+                <span class="text-sm leading-none mt-0.5">🤖</span>
+                <div>
+                  <p class="font-semibold text-[#831843] dark:text-pink-300">Anthropic Education: Claude 101</p>
+                  <p class="text-[11px] text-slate-500 dark:text-pink-200/70" data-th="การประยุกต์ใช้ AI ผู้ช่วยในการพัฒนาซอฟต์แวร์" data-en="AI Workflow & Prompt Engineering Certification">การประยุกต์ใช้ AI ผู้ช่วยในการพัฒนาซอฟต์แวร์</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-2 p-2.5 rounded-xl bg-[#FFF1F2]/75 dark:bg-[#2A1322] border border-[#FBCFE8]/80 dark:border-pink-900/50">
+                <span class="text-sm leading-none mt-0.5">🥈</span>
+                <div>
+                  <p class="font-semibold text-[#831843] dark:text-pink-300" data-th="รางวัลรองชนะเลิศอันดับ 1 การแข่งขันให้คำปรึกษา" data-en="1st Runner-Up — Counseling Competition">รางวัลรองชนะเลิศอันดับ 1 การแข่งขันให้คำปรึกษา</p>
+                  <p class="text-[11px] text-slate-500 dark:text-pink-200/70" data-th="ทักษะการสื่อสาร การรับฟัง และการวิเคราะห์ปัญหา" data-en="Communication, Active Listening & Problem Solving">ทักษะการสื่อสาร การรับฟัง และการวิเคราะห์ปัญหา</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ส่วนที่ 2: ทักษะ (Skills + แถบวัดระดับเปอร์เซ็นต์ที่เปิด/ปิดได้ในหน้าต่างตั้งค่า) -->
+        <section>
+          <div class="flex items-center justify-between pb-2 border-b border-pink-100 dark:border-pink-900/60">
+            <h2 class="font-display text-base font-bold text-[#9D174D] dark:text-pink-400" data-th="ทักษะ" data-en="Skills">
+              ทักษะ
+            </h2>
+            <button type="button" onclick="openSettingsModal()" class="no-print text-[11px] text-pink-500 hover:text-[#9D174D] dark:text-pink-300/80 transition cursor-pointer" data-th="แสดง/ซ่อนแถบระดับในตั้งค่า ⚙️" data-en="Toggle skill bars in Settings ⚙️">
+              แสดง/ซ่อนแถบระดับในตั้งค่า ⚙️
+            </button>
+          </div>
+
+          <!-- ป้ายทักษะแบบ Pill Badges -->
+          <div class="mt-3.5 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#FCE7F3] dark:bg-pink-950/80 text-[#831843] dark:text-pink-200 border border-[#FBCFE8] dark:border-pink-800/70">C</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#FCE7F3] dark:bg-pink-950/80 text-[#831843] dark:text-pink-200 border border-[#FBCFE8] dark:border-pink-800/70">Java</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#FCE7F3] dark:bg-pink-950/80 text-[#831843] dark:text-pink-200 border border-[#FBCFE8] dark:border-pink-800/70">Python</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#FCE7F3] dark:bg-pink-950/80 text-[#831843] dark:text-pink-200 border border-[#FBCFE8] dark:border-pink-800/70">Web App (HTML, CSS, PHP, MySQL)</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#FCE7F3] dark:bg-pink-950/80 text-[#831843] dark:text-pink-200 border border-[#FBCFE8] dark:border-pink-800/70">Mobile App</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#FCE7F3] dark:bg-pink-950/80 text-[#831843] dark:text-pink-200 border border-[#FBCFE8] dark:border-pink-800/70">AI / Machine Learning & Computer Vision (OpenCV, MediaPipe, Streamlit)</span>
+          </div>
+
+          <!-- แผงแถบวัดระดับทักษะ (เปิด/ปิดได้จาก Settings Modal) -->
+          <div id="skillBarsPanel" class="hidden mt-4 pt-3.5 border-t border-dashed border-pink-100 dark:border-pink-900/50 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-slate-700 dark:text-pink-100">Python, AI & Machine Learning</span>
+                <span class="font-mono text-[#9D174D] dark:text-pink-300">90%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-pink-100 dark:bg-pink-950 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-[#DB2777] to-[#F472B6]" data-percent="90%" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-slate-700 dark:text-pink-100">Web App (HTML, CSS, PHP, MySQL)</span>
+                <span class="font-mono text-[#9D174D] dark:text-pink-300">88%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-pink-100 dark:bg-pink-950 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-[#DB2777] to-[#F472B6]" data-percent="88%" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-slate-700 dark:text-pink-100">Computer Vision (OpenCV / MediaPipe / Streamlit)</span>
+                <span class="font-mono text-[#9D174D] dark:text-pink-300">86%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-pink-100 dark:bg-pink-950 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-[#DB2777] to-[#F472B6]" data-percent="86%" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-slate-700 dark:text-pink-100">C, Java & Mobile App Development</span>
+                <span class="font-mono text-[#9D174D] dark:text-pink-300">82%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-pink-100 dark:bg-pink-950 overflow-hidden">
+                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-[#DB2777] to-[#F472B6]" data-percent="82%" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ส่วนที่ 3: ผลงาน (Projects พร้อมปุ่มกรองหมวดหมู่ + คลิกการ์ดเปิด Project Detail Modal) -->
+        <section>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-pink-100 dark:border-pink-900/60">
+            <h2 class="font-display text-base font-bold text-[#9D174D] dark:text-pink-400" data-th="ผลงาน" data-en="Projects">
+              ผลงาน
+            </h2>
+
+            <!-- ปุ่มกรองหมวดหมู่ผลงาน -->
+            <div class="no-print flex flex-wrap items-center gap-1.5" role="tablist">
+              <button type="button" onclick="filterProjects('all', this)" class="filter-btn active px-3 py-1 rounded-full text-[11px] font-semibold bg-[#DB2777] text-white transition cursor-pointer" data-th="ทั้งหมด" data-en="All">
+                ทั้งหมด
+              </button>
+              <button type="button" onclick="filterProjects('web', this)" class="filter-btn px-3 py-1 rounded-full text-[11px] font-medium bg-[#FCE7F3] dark:bg-pink-950/70 text-[#831843] dark:text-pink-200 hover:bg-pink-200 transition cursor-pointer">
+                Web & Database
+              </button>
+              <button type="button" onclick="filterProjects('ai', this)" class="filter-btn px-3 py-1 rounded-full text-[11px] font-medium bg-[#FCE7F3] dark:bg-pink-950/70 text-[#831843] dark:text-pink-200 hover:bg-pink-200 transition cursor-pointer">
+                AI & Robotics
+              </button>
+            </div>
+          </div>
+
+          <!-- กริดการ์ดผลงานทั้ง 5 โปรเจกต์ -->
+          <div id="projectsGrid" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <!-- 1) RMUTT Smart Campus & Schedule -->
+            <article onclick="openProjectModal('rmutt')" data-category="web" class="project-card group rounded-2xl bg-[#FFF1F2]/75 dark:bg-[#2A1322] border border-[#FBCFE8] dark:border-pink-900/60 p-5 flex flex-col justify-between hover:shadow-md hover:border-[#F472B6] transition cursor-pointer">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#9D174D] dark:group-hover:text-pink-300 transition" data-th="RMUTT Smart Campus & Schedule" data-en="RMUTT Smart Campus & Schedule">
+                    RMUTT Smart Campus & Schedule
+                  </h3>
+                  <span class="no-print text-[10px] font-semibold text-[#DB2777] dark:text-pink-300 shrink-0 opacity-80 group-hover:opacity-100" data-th="ดูรายละเอียด ↗" data-en="Details ↗">ดูรายละเอียด ↗</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-600 dark:text-pink-100/80 leading-relaxed" data-th="เว็บแอปจัดการตารางเรียนและแผนที่อาคารเรียน มทร.ธัญบุรี ค้นหาห้องเรียน อาคารเรียน และจัดตารางเรียนได้สะดวกในที่เดียว" data-en="Campus schedule management and interactive building map web app for RMUTT students to locate classrooms effortlessly.">
+                  เว็บแอปจัดการตารางเรียนและแผนที่อาคารเรียน มทร.ธัญบุรี ค้นหาห้องเรียน อาคารเรียน และจัดตารางเรียนได้สะดวกในที่เดียว
+                </p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">Web App</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">Campus Map</span>
+              </div>
+            </article>
+
+            <!-- 2) KLONG 6 CAFE Web App -->
+            <article onclick="openProjectModal('klong6')" data-category="web" class="project-card group rounded-2xl bg-[#FFF1F2]/75 dark:bg-[#2A1322] border border-[#FBCFE8] dark:border-pink-900/60 p-5 flex flex-col justify-between hover:shadow-md hover:border-[#F472B6] transition cursor-pointer">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#9D174D] dark:group-hover:text-pink-300 transition">
+                    KLONG 6 CAFE Web App
+                  </h3>
+                  <span class="no-print text-[10px] font-semibold text-[#DB2777] dark:text-pink-300 shrink-0 opacity-80 group-hover:opacity-100" data-th="ดูรายละเอียด ↗" data-en="Details ↗">ดูรายละเอียด ↗</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-600 dark:text-pink-100/80 leading-relaxed" data-th="ระบบจัดการร้านคาเฟ่ด้วย PHP & MySQL ครบวงจรทั้งหน้าร้านสั่งเครื่องดื่ม ระบบสมาชิกสะสมแต้ม การจัดการคลังสินค้า และออกสลิปใบเสร็จ" data-en="Full-stack cafe management system built with PHP & MySQL featuring ordering, membership loyalty, inventory, and receipt generation.">
+                  ระบบจัดการร้านคาเฟ่ด้วย PHP & MySQL ครบวงจรทั้งหน้าร้านสั่งเครื่องดื่ม ระบบสมาชิกสะสมแต้ม การจัดการคลังสินค้า และออกสลิปใบเสร็จ
+                </p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">PHP & MySQL</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">POS & Receipt</span>
+              </div>
+            </article>
+
+            <!-- 3) HRI Hackathon Thailand 2026 – HumanoidTH -->
+            <article onclick="openProjectModal('hri')" data-category="ai" class="project-card group rounded-2xl bg-[#FFF1F2]/75 dark:bg-[#2A1322] border border-[#FBCFE8] dark:border-pink-900/60 p-5 flex flex-col justify-between hover:shadow-md hover:border-[#F472B6] transition cursor-pointer">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#9D174D] dark:group-hover:text-pink-300 transition">
+                    HRI Hackathon Thailand 2026 – HumanoidTH
+                  </h3>
+                  <span class="no-print text-[10px] font-semibold text-[#DB2777] dark:text-pink-300 shrink-0 opacity-80 group-hover:opacity-100" data-th="ดูรายละเอียด ↗" data-en="Details ↗">ดูรายละเอียด ↗</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-600 dark:text-pink-100/80 leading-relaxed" data-th="พัฒนาปฏิสัมพันธ์ระหว่างมนุษย์และหุ่นยนต์ (Human-Robot Interaction) ออกแบบระบบการสื่อสารและการตอบสนองที่เป็นธรรมชาติสำหรับหุ่นยนต์ฮิวแมนนอยด์" data-en="Developed natural Human-Robot Interaction (HRI) workflows and intelligent conversational responses for humanoid robotics.">
+                  พัฒนาปฏิสัมพันธ์ระหว่างมนุษย์และหุ่นยนต์ (Human-Robot Interaction) ออกแบบระบบการสื่อสารและการตอบสนองที่เป็นธรรมชาติสำหรับหุ่นยนต์ฮิวแมนนอยด์
+                </p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">HRI</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">Humanoid AI</span>
+              </div>
+            </article>
+
+            <!-- 4) 7th Kibo Robot Programming Challenge -->
+            <article onclick="openProjectModal('kibo')" data-category="ai" class="project-card group rounded-2xl bg-[#FFF1F2]/75 dark:bg-[#2A1322] border border-[#FBCFE8] dark:border-pink-900/60 p-5 flex flex-col justify-between hover:shadow-md hover:border-[#F472B6] transition cursor-pointer">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#9D174D] dark:group-hover:text-pink-300 transition">
+                    7th Kibo Robot Programming Challenge
+                  </h3>
+                  <span class="no-print text-[10px] font-semibold text-[#DB2777] dark:text-pink-300 shrink-0 opacity-80 group-hover:opacity-100" data-th="ดูรายละเอียด ↗" data-en="Details ↗">ดูรายละเอียด ↗</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-600 dark:text-pink-100/80 leading-relaxed" data-th="การแข่งขันเขียนโปรแกรมควบคุมหุ่นยนต์อวกาศ Astrobee บนสถานีอวกาศนานาชาติ (ISS) ด้วย Java และ Computer Vision เพื่อนำทางและสแกนเป้าหมายในสภาวะไร้น้ำหนัก" data-en="Programmed NASA's Astrobee free-flying space robot on the ISS using Java and Computer Vision for autonomous zero-gravity navigation.">
+                  การแข่งขันเขียนโปรแกรมควบคุมหุ่นยนต์อวกาศ Astrobee บนสถานีอวกาศนานาชาติ (ISS) ด้วย Java และ Computer Vision เพื่อนำทางและสแกนเป้าหมายในสภาวะไร้น้ำหนัก
+                </p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">Java</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">Space Robotics</span>
+              </div>
+            </article>
+
+            <!-- 5) Hand Gesture Volume Control & Iris Classifier (เต็มความกว้างแถวล่าง) -->
+            <article onclick="openProjectModal('cvml')" data-category="ai" class="project-card sm:col-span-2 group rounded-2xl bg-[#FFF1F2]/75 dark:bg-[#2A1322] border border-[#FBCFE8] dark:border-pink-900/60 p-5 flex flex-col justify-between hover:shadow-md hover:border-[#F472B6] transition cursor-pointer">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#9D174D] dark:group-hover:text-pink-300 transition">
+                    Hand Gesture Volume Control & Iris Classifier
+                  </h3>
+                  <span class="no-print text-[10px] font-semibold text-[#DB2777] dark:text-pink-300 shrink-0 opacity-80 group-hover:opacity-100" data-th="ดูรายละเอียด ↗" data-en="Details ↗">ดูรายละเอียด ↗</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-600 dark:text-pink-100/80 leading-relaxed" data-th="โปรเจกต์ Computer Vision ตรวจจับข้อต่อนิ้วมือแบบเรียลไทม์ด้วย OpenCV และ MediaPipe เพื่อควบคุมระดับเสียงคอมพิวเตอร์แบบไร้สัมผัส ควบคู่กับเว็บแอปพยากรณ์สายพันธุ์ดอกไอริส (Machine Learning) ที่พัฒนาและ Deploy ด้วย Streamlit" data-en="Real-time Computer Vision hand-tracking system using OpenCV & MediaPipe for touchless volume control, paired with an interactive ML Iris Classification web app built on Streamlit.">
+                  โปรเจกต์ Computer Vision ตรวจจับข้อต่อนิ้วมือแบบเรียลไทม์ด้วย OpenCV และ MediaPipe เพื่อควบคุมระดับเสียงคอมพิวเตอร์แบบไร้สัมผัส ควบคู่กับเว็บแอปพยากรณ์สายพันธุ์ดอกไอริส (Machine Learning) ที่พัฒนาและ Deploy ด้วย Streamlit
+                </p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">OpenCV</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">MediaPipe</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">Streamlit</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-800">Machine Learning</span>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= 4. หน้าต่างตั้งค่า (Settings Modal — เปลี่ยนรูปโปรไฟล์อยู่ส่วนบนสุด) ================= -->
+  <div id="settingsModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 dark:bg-black/70 backdrop-blur-xs transition-opacity" onclick="closeSettingsBackdrop(event)">
+    <div class="bg-white dark:bg-[#22101B] w-full max-w-md rounded-3xl border border-[#FBCFE8] dark:border-pink-800/80 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <!-- ส่วนหัว Modal ตั้งค่า -->
+      <div class="bg-[#FCE7F3] dark:bg-[#2D1424] px-6 py-4 flex items-center justify-between border-b border-[#FBCFE8] dark:border-pink-900/60">
+        <div class="flex items-center gap-2">
+          <span class="text-base">⚙️</span>
+          <h3 class="font-display text-base font-bold text-[#831843] dark:text-pink-200" data-th="ตั้งค่าหน้าเรซูเม่" data-en="Resume Settings">
+            ตั้งค่าหน้าเรซูเม่
+          </h3>
+        </div>
+        <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/85 dark:bg-[#3B182F] text-slate-600 dark:text-pink-200 hover:bg-pink-200 dark:hover:bg-pink-900 flex items-center justify-center text-sm font-bold transition cursor-pointer" aria-label="Close settings">
+          ✕
+        </button>
+      </div>
+
+      <!-- เนื้อหาภายใน Settings Modal -->
+      <div class="p-6 space-y-5 text-xs sm:text-sm text-slate-700 dark:text-pink-100">
+
+        <!-- [รายการแรก - ส่วนบนสุด] จัดการรูปโปรไฟล์ (Profile Photo) -->
+        <div class="p-4 rounded-2xl bg-[#FFF1F2]/90 dark:bg-[#2A1322] border border-[#FBCFE8] dark:border-pink-800/70">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-xs uppercase tracking-wider text-[#9D174D] dark:text-pink-300" data-th="รูปโปรไฟล์ (Profile Photo)" data-en="Profile Photo">
+              รูปโปรไฟล์ (Profile Photo)
+            </span>
+            <span class="text-[10px] font-medium text-pink-500 dark:text-pink-300/80" data-th="บันทึกในเครื่องอัตโนมัติ" data-en="Saved locally">
+              บันทึกในเครื่องอัตโนมัติ
+            </span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <!-- ตัวอย่างรูปโปรไฟล์วงกลมแบบเรียลไทม์ -->
+            <div class="w-16 h-16 shrink-0 rounded-full bg-white dark:bg-[#3B182F] p-1 shadow-sm ring-2 ring-[#F472B6]/60 overflow-hidden">
+              <img id="settingsAvatarPreview" src="" alt="Preview" class="hidden w-full h-full object-cover rounded-full" />
+              <div id="settingsDefaultAvatar" class="w-full h-full rounded-full bg-gradient-to-br from-[#FCE7F3] to-[#F9A8D4] dark:from-[#4A1C38] dark:to-[#2D1424] flex items-center justify-center">
+                <span class="font-display text-lg font-extrabold text-[#9D174D] dark:text-pink-200">DS</span>
+              </div>
+            </div>
+
+            <!-- ปุ่มเปลี่ยนรูปโปรไฟล์ และ ปุ่มรีเซ็ตเป็นค่าเริ่มต้น (DS) -->
+            <div class="flex flex-col gap-2 flex-1">
+              <button type="button" onclick="document.getElementById('avatarUpload').click()" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#DB2777] to-[#EC4899] hover:from-[#BE185D] hover:to-[#DB2777] text-white shadow-xs transition cursor-pointer">
+                <span>📷</span>
+                <span data-th="เปลี่ยนรูปโปรไฟล์" data-en="Change Profile Photo">เปลี่ยนรูปโปรไฟล์</span>
+              </button>
+              <button type="button" onclick="resetAvatar()" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[11px] font-medium bg-white dark:bg-[#3B182F] text-slate-700 dark:text-pink-200 border border-[#FBCFE8] dark:border-pink-800 hover:bg-pink-50 dark:hover:bg-pink-950 transition cursor-pointer">
+                <span>↺</span>
+                <span data-th="รีเซ็ตเป็นค่าเริ่มต้น (DS)" data-en="Reset to Default (DS)">รีเซ็ตเป็นค่าเริ่มต้น (DS)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- [ส่วนถัดมา] สวิตช์ปรับแต่งการแสดงผล -->
+        <div class="space-y-3">
+          <p class="font-bold text-xs uppercase tracking-wider text-[#9D174D] dark:text-pink-300" data-th="การตั้งค่าการแสดงผล" data-en="Display Options">
+            การตั้งค่าการแสดงผล
+          </p>
+
+          <!-- 1) สวิตช์สลับภาษา TH / EN -->
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-[#FDF2F8]/80 dark:bg-[#2A1322]/75 border border-[#FBCFE8]/80 dark:border-pink-900/50">
+            <div>
+              <p class="font-semibold text-xs text-slate-800 dark:text-pink-100" data-th="ภาษาไทย (TH) / English (EN)" data-en="Language: Thai (TH) / English (EN)">ภาษาไทย (TH) / English (EN)</p>
+              <p class="text-[11px] text-slate-500 dark:text-pink-200/70" data-th="สลับภาษาเนื้อหาทั้งหมดบนหน้าเว็บ" data-en="Switch content language across the page">สลับภาษาเนื้อหาทั้งหมดบนหน้าเว็บ</p>
+            </div>
+            <button type="button" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-200 border border-[#FBCFE8] dark:border-pink-700 shadow-2xs hover:bg-pink-100 transition cursor-pointer">
+              <span id="settingsLangLabel">🌐 TH</span>
+            </button>
+          </div>
+
+          <!-- 2) สวิตช์เปิด-ปิด โหมดมืด (Dark Mode) -->
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-[#FDF2F8]/80 dark:bg-[#2A1322]/75 border border-[#FBCFE8]/80 dark:border-pink-900/50">
+            <div>
+              <p class="font-semibold text-xs text-slate-800 dark:text-pink-100" data-th="โหมดมืด (Dark Mode)" data-en="Dark Mode (Plum Theme)">โหมดมืด (Dark Mode)</p>
+              <p class="text-[11px] text-slate-500 dark:text-pink-200/70" data-th="โทนสีชมพู-พลัมถนอมสายตา" data-en="Deep plum theme for comfortable reading">โทนสีชมพู-พลัมถนอมสายตา</p>
+            </div>
+            <button type="button" id="switchThemeBtn" onclick="toggleTheme()" role="switch" aria-checked="false" class="w-12 h-6 rounded-full bg-pink-200 dark:bg-[#DB2777] p-0.5 transition-colors duration-200 flex items-center cursor-pointer">
+              <span id="switchThemeKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transform transition-transform duration-200 translate-x-0 flex items-center justify-center text-[10px]">🌙</span>
+            </button>
+          </div>
+
+          <!-- 3) สวิตช์เปิด-ปิด แถบเปอร์เซ็นต์ระดับทักษะ -->
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-[#FDF2F8]/80 dark:bg-[#2A1322]/75 border border-[#FBCFE8]/80 dark:border-pink-900/50">
+            <div>
+              <p class="font-semibold text-xs text-slate-800 dark:text-pink-100" data-th="แสดงแถบเปอร์เซ็นต์ระดับทักษะ" data-en="Show Skill Progress Bars">แสดงแถบเปอร์เซ็นต์ระดับทักษะ</p>
+              <p class="text-[11px] text-slate-500 dark:text-pink-200/70" data-th="แสดงกราฟเปอร์เซ็นต์ความชำนาญในหมวดทักษะ" data-en="Display proficiency percentage bars">แสดงกราฟเปอร์เซ็นต์ความชำนาญในหมวดทักษะ</p>
+            </div>
+            <button type="button" id="switchSkillsBtn" onclick="toggleSkillBars()" role="switch" aria-checked="false" class="w-12 h-6 rounded-full bg-pink-200 dark:bg-pink-900 p-0.5 transition-colors duration-200 flex items-center cursor-pointer">
+              <span id="switchSkillsKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transform transition-transform duration-200 translate-x-0 flex items-center justify-center text-[10px]">📊</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ส่วนท้าย Modal ตั้งค่า -->
+      <div class="px-6 py-3.5 bg-[#FDF2F8] dark:bg-[#190B14] border-t border-[#FBCFE8] dark:border-pink-900/60 flex justify-end">
+        <button type="button" onclick="closeSettingsModal()" class="px-5 py-2 rounded-full text-xs font-semibold bg-[#831843] hover:bg-[#9D174D] text-white transition cursor-pointer" data-th="เสร็จสิ้น" data-en="Done">
+          เสร็จสิ้น
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 5. ป๊อปอัปรายละเอียดโปรเจกต์ (Project Detail Modal) ================= -->
+  <div id="projectModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 dark:bg-black/70 backdrop-blur-xs transition-opacity" onclick="closeProjectBackdrop(event)">
+    <div class="bg-white dark:bg-[#22101B] w-full max-w-lg rounded-3xl border border-[#FBCFE8] dark:border-pink-800/80 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="bg-[#FCE7F3] dark:bg-[#2D1424] px-6 py-4 flex items-center justify-between border-b border-[#FBCFE8] dark:border-pink-900/60">
+        <div>
+          <span id="modalCategoryBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white dark:bg-[#3B182F] text-[#9D174D] dark:text-pink-300 border border-[#FBCFE8] dark:border-pink-700 mb-1">
+            PROJECT
+          </span>
+          <h3 id="modalTitle" class="font-display text-base sm:text-lg font-bold text-[#831843] dark:text-pink-200">
+            Project Title
+          </h3>
+        </div>
+        <button type="button" onclick="closeProjectModal()" class="w-8 h-8 rounded-full bg-white/85 dark:bg-[#3B182F] text-slate-600 dark:text-pink-200 hover:bg-pink-200 dark:hover:bg-pink-900 flex items-center justify-center text-sm font-bold transition cursor-pointer" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs sm:text-sm text-slate-700 dark:text-pink-100">
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-[#9D174D] dark:text-pink-300 mb-1" data-th="ภาพรวมและวัตถุประสงค์" data-en="Overview & Problem Solved">
+            ภาพรวมและวัตถุประสงค์
+          </h4>
+          <p id="modalOverview" class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-pink-100/85"></p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-[#9D174D] dark:text-pink-300 mb-1.5" data-th="ฟีเจอร์เด่นและบทบาทที่รับผิดชอบ" data-en="Key Features & Contributions">
+            ฟีเจอร์เด่นและบทบาทที่รับผิดชอบ
+          </h4>
+          <ul id="modalHighlights" class="space-y-1.5 text-xs text-slate-600 dark:text-pink-100/85 list-disc list-inside"></ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-[#9D174D] dark:text-pink-300 mb-1.5">
+            Tech Stack
+          </h4>
+          <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-[#FDF2F8] dark:bg-[#190B14] border-t border-[#FBCFE8] dark:border-pink-900/60 flex flex-wrap items-center justify-between gap-2">
+        <a id="modalGithubLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-[#2D1424] text-[#831843] dark:text-pink-200 border border-[#FBCFE8] dark:border-pink-800 hover:bg-pink-100 transition">
+          <span>💻</span>
+          <span data-th="ดูซอร์สโค้ด (GitHub)" data-en="View on GitHub">ดูซอร์สโค้ด (GitHub)</span>
+        </a>
+        <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-[#DB2777] to-[#EC4899] text-white shadow-xs hover:opacity-95 transition cursor-pointer" data-th="ปิดหน้าต่าง" data-en="Close">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast แจ้งเตือนมุมล่างขวา -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 opacity-0 pointer-events-none transform translate-y-2 transition-all duration-300 bg-[#831843] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+    <span>🌸</span>
+    <span id="toastText">คัดลอกข้อมูลเรียบร้อยแล้ว!</span>
+  </div>
+
+  <script>
+    let currentLang = 'th';
+    let skillsVisible = false;
+    let activeProjectKey = null;
+    const AVATAR_STORAGE_KEY = 'duanngporn_cv_profile_avatar_v1';
+
+    // โหลดรูปโปรไฟล์ที่เคยบันทึกไว้ใน localStorage ทันทีเมื่อเปิดหน้าเว็บ
+    window.addEventListener('DOMContentLoaded', function () {
+      try {
+        const savedAvatar = localStorage.getItem(AVATAR_STORAGE_KEY);
+        if (savedAvatar) {
+          applyAvatarToUI(savedAvatar);
+        }
+      } catch (e) {
+        // กรณีเบราว์เซอร์จำกัดการเข้าถึง localStorage
+      }
+    });
+
+    // ฐานข้อมูลรายละเอียดเชิงลึกของโปรเจกต์ทั้ง 5 ชิ้น (2 ภาษา TH / EN)
+    const projectsData = {
+      rmutt: {
+        category: { th: 'Web & Database', en: 'Web & Database' },
+        title: {
+          th: 'RMUTT Smart Campus & Schedule',
+          en: 'RMUTT Smart Campus & Schedule'
+        },
+        overview: {
+          th: 'เว็บแอปพลิเคชันสำหรับนักศึกษา มทร.ธัญบุรี เพื่อช่วยจัดตารางเรียนรายสัปดาห์ ค้นหาตำแหน่งอาคารเรียนและห้องปฏิบัติการภายในมหาวิทยาลัย ลดความสับสนสำหรับนักศึกษาใหม่และผู้มาติดต่อ',
+          en: 'A smart campus web application for RMUTT students to manage weekly class schedules and locate lecture halls or laboratories across the campus effortlessly.'
+        },
+        highlights: {
+          th: [
+            'ระบบจัดตารางเรียนแบบอินเทอร์แอคทีฟ พร้อมแจ้งเตือนเวลาเรียนและรหัสห้องเรียน',
+            'แผนที่อาคารเรียนภายใน มทร.ธัญบุรี (คลองหก) แยกตามคณะและจุดสำคัญ',
+            'ออกแบบ Responsive UI ให้ใช้งานได้ลื่นไหลทั้งบนสมาร์ทโฟนและคอมพิวเตอร์'
+          ],
+          en: [
+            'Interactive weekly class schedule builder with room codes and time slots.',
+            'Campus building directory and map categorized by faculties at RMUTT.',
+            'Mobile-first responsive interface for quick on-the-go access.'
+          ]
+        },
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'Campus Map', 'UI/UX'],
+        github: 'https://github.com/duanngporn-s'
+      },
+      klong6: {
+        category: { th: 'Web & Database', en: 'Web & Database' },
+        title: {
+          th: 'KLONG 6 CAFE Web App',
+          en: 'KLONG 6 CAFE Web App'
+        },
+        overview: {
+          th: 'ระบบจัดการร้านคาเฟ่แบบครบวงจร พัฒนาด้วย PHP และ MySQL เชื่อมต่อฐานข้อมูลเชิงสัมพันธ์เพื่อบริหารจัดการเมนูเครื่องดื่ม ระบบสมาชิกสะสมแต้ม การจัดการคลังวัตถุดิบ และออกสลิปใบเสร็จอัตโนมัติ',
+          en: 'A complete full-stack cafe management and POS system powered by PHP & MySQL, integrating beverage ordering, member loyalty points, inventory tracking, and automated receipt printing.'
+        },
+        highlights: {
+          th: [
+            'ออกแบบฐานข้อมูลเชิงสัมพันธ์ (MySQL) รองรับการสั่งซื้อ สมาชิก และตัดสต็อกสินค้า',
+            'ระบบคำนวณยอดขาย ส่วนลดสมาชิก และออกสลิปใบเสร็จพร้อมพิมพ์ทันที',
+            'หน้าแดชบอร์ดสำหรับผู้ดูแลร้านเพื่อดูสรุปยอดขายและจัดการรายการเมนู (CRUD)'
+          ],
+          en: [
+            'Normalized MySQL relational database schema for orders, members, and stock.',
+            'Automated checkout calculation, loyalty discounts, and printable receipts.',
+            'Admin dashboard with full CRUD menu management and daily sales summaries.'
+          ]
+        },
+        tags: ['PHP', 'MySQL', 'HTML / CSS', 'JavaScript', 'Database Design'],
+        github: 'https://github.com/duanngporn-s'
+      },
+      hri: {
+        category: { th: 'AI & Robotics', en: 'AI & Robotics' },
+        title: {
+          th: 'HRI Hackathon Thailand 2026 – HumanoidTH',
+          en: 'HRI Hackathon Thailand 2026 – HumanoidTH'
+        },
+        overview: {
+          th: 'โปรเจกต์จากการเข้าร่วมแข่งขัน HRI Hackathon Thailand 2026 มุ่งเน้นการพัฒนาปฏิสัมพันธ์ระหว่างมนุษย์และหุ่นยนต์ฮิวแมนนอยด์ (Human-Robot Interaction) เพื่อให้หุ่นยนต์เข้าใจบริบทและสื่อสารกับผู้ใช้งานได้อย่างเป็นธรรมชาติ',
+          en: 'Developed during HRI Hackathon Thailand 2026, focusing on natural Human-Robot Interaction (HRI) workflows so humanoid robots can understand context and communicate empathetically.'
+        },
+        highlights: {
+          th: [
+            'ออกแบบเวิร์กโฟลว์การโต้ตอบด้วยเสียงและท่าทางระหว่างมนุษย์กับหุ่นยนต์ฮิวแมนนอยด์',
+            'ผสานโมเดล AI ประมวลผลภาษาธรรมชาติเพื่อสร้างบทสนทนาที่เหมาะสมกับสถานการณ์',
+            'ทำงานร่วมกันเป็นทีมภายใต้เวลาจำกัดเพื่อทดสอบต้นแบบกับหุ่นยนต์จริง'
+          ],
+          en: [
+            'Designed multimodal voice and gesture interaction flows for humanoid robots.',
+            'Integrated conversational AI pipelines for context-aware responses.',
+            'Rapid prototyping and live testing on humanoid robotics hardware.'
+          ]
+        },
+        tags: ['Python', 'Human-Robot Interaction', 'Generative AI', 'Hackathon 2026'],
+        github: 'https://github.com/duanngporn-s'
+      },
+      kibo: {
+        category: { th: 'AI & Robotics', en: 'AI & Robotics' },
+        title: {
+          th: '7th Kibo Robot Programming Challenge',
+          en: '7th Kibo Robot Programming Challenge'
+        },
+        overview: {
+          th: 'การแข่งขันเขียนโปรแกรมควบคุมหุ่นยนต์ผู้ช่วยนักบินอวกาศ Astrobee ภายในโมดูล Kibo บนสถานีอวกาศนานาชาติ (ISS) เพื่อเคลื่อนที่อัตโนมัติในสภาวะไร้น้ำหนักและสแกนเป้าหมายด้วยระบบวิทัศน์คอมพิวเตอร์',
+          en: 'International space robotics programming challenge controlling NASA’s Astrobee free-flyer inside the ISS Kibo module for autonomous zero-gravity navigation and target scanning.'
+        },
+        highlights: {
+          th: [
+            'เขียนโปรแกรมภาษา Java ควบคุมพิกัดการเคลื่อนที่ 3 มิติและการหมุนตัวของหุ่นยนต์ Astrobee',
+            'ประยุกต์ใช้ Computer Vision เพื่อตรวจจับและอ่านค่า QR/AR Marker บนเป้าหมาย',
+            'คำนวณเส้นทางที่สั้นและแม่นยำที่สุดเพื่อทำภารกิจให้สำเร็จภายในเวลาที่กำหนด'
+          ],
+          en: [
+            'Developed Java flight control algorithms for 3D movement and orientation.',
+            'Applied Computer Vision to detect and decode target markers in simulation.',
+            'Optimized path planning for speed and accuracy under strict time constraints.'
+          ]
+        },
+        tags: ['Java', 'Astrobee SDK', 'Computer Vision', 'Space Robotics'],
+        github: 'https://github.com/duanngporn-s'
+      },
+      cvml: {
+        category: { th: 'AI & Robotics', en: 'AI & Robotics' },
+        title: {
+          th: 'Hand Gesture Volume Control & Iris Classifier',
+          en: 'Hand Gesture Volume Control & Iris Classifier'
+        },
+        overview: {
+          th: 'ชุดผลงานด้าน AI & Computer Vision ประกอบด้วย 1) ระบบควบคุมระดับเสียงคอมพิวเตอร์ด้วยระยะห่างระหว่างปลายนิ้วโป้งและนิ้วชี้แบบเรียลไทม์ และ 2) เว็บแอปจำแนกสายพันธุ์ดอกไอริสด้วยโมเดล Machine Learning',
+          en: 'Dual AI & Computer Vision projects: (1) Real-time touchless system volume control via thumb-index finger distance tracking, and (2) Interactive ML Iris species classification web app.'
+        },
+        highlights: {
+          th: [
+            'ตรวจจับจุดข้อต่อมือ (21 Hand Landmarks) แบบเรียลไทม์ด้วย OpenCV และ MediaPipe',
+            'แปลงระยะห่างระหว่างนิ้วเป็นระดับเสียงระบบอย่างลื่นไหลพร้อมแสดงผลบนหน้าจอ',
+            'พัฒนาเว็บแอปพยากรณ์สายพันธุ์ดอกไอริสด้วย Scikit-Learn และเผยแพร่ผ่าน Streamlit'
+          ],
+          en: [
+            'Real-time 21-point hand landmark detection using OpenCV and MediaPipe.',
+            'Smooth linear interpolation mapping finger pinch distance to OS audio volume.',
+            'Built and deployed an interactive Iris ML classifier web app with Streamlit.'
+          ]
+        },
+        tags: ['Python', 'OpenCV', 'MediaPipe', 'Streamlit', 'Machine Learning'],
+        github: 'https://github.com/duanngporn-s'
+      }
+    };
+
+    // 1. เปิด/ปิด หน้าต่างตั้งค่า (Settings Modal)
+    function openSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (!activeProjectKey) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function closeSettingsBackdrop(event) {
+      if (event.target.id === 'settingsModal') {
+        closeSettingsModal();
+      }
+    }
+
+    // 2. จัดการรูปโปรไฟล์ (อัปโหลด บันทึกลง localStorage และรีเซ็ตเป็นค่าเริ่มต้น DS)
+    function applyAvatarToUI(dataUrl) {
+      const mainImg = document.getElementById('avatarPreview');
+      const mainDefault = document.getElementById('defaultAvatar');
+      const modalImg = document.getElementById('settingsAvatarPreview');
+      const modalDefault = document.getElementById('settingsDefaultAvatar');
+
+      mainImg.src = dataUrl;
+      mainImg.classList.remove('hidden');
+      mainDefault.classList.add('hidden');
+
+      if (modalImg && modalDefault) {
+        modalImg.src = dataUrl;
+        modalImg.classList.remove('hidden');
+        modalDefault.classList.add('hidden');
+      }
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        applyAvatarToUI(dataUrl);
+        try {
+          localStorage.setItem(AVATAR_STORAGE_KEY, dataUrl);
+        } catch (err) {
+          // ข้ามหากไฟล์รูปใหญ่เกินพื้นที่ localStorage
+        }
+        showToast(currentLang === 'th' ? 'เปลี่ยนรูปโปรไฟล์เรียบร้อยแล้ว!' : 'Profile photo updated!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetAvatar() {
+      const mainImg = document.getElementById('avatarPreview');
+      const mainDefault = document.getElementById('defaultAvatar');
+      const modalImg = document.getElementById('settingsAvatarPreview');
+      const modalDefault = document.getElementById('settingsDefaultAvatar');
+      const fileInput = document.getElementById('avatarUpload');
+
+      mainImg.src = '';
+      mainImg.classList.add('hidden');
+      mainDefault.classList.remove('hidden');
+
+      if (modalImg && modalDefault) {
+        modalImg.src = '';
+        modalImg.classList.add('hidden');
+        modalDefault.classList.remove('hidden');
+      }
+      if (fileInput) fileInput.value = '';
+
+      try {
+        localStorage.removeItem(AVATAR_STORAGE_KEY);
+      } catch (err) {}
+
+      showToast(currentLang === 'th' ? 'รีเซ็ตรูปโปรไฟล์เป็นค่าเริ่มต้น (DS) แล้ว' : 'Reset profile photo to default (DS)');
+    }
+
+    // 3. สลับภาษา TH / EN ทั้งหน้าเว็บ
+    function toggleLanguage() {
+      currentLang = currentLang === 'th' ? 'en' : 'th';
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll('[data-th][data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+
+      const langLabel = document.getElementById('settingsLangLabel');
+      if (langLabel) {
+        langLabel.textContent = currentLang === 'th' ? '🌐 TH' : '🌐 EN';
+      }
+
+      if (activeProjectKey) {
+        renderProjectModal(activeProjectKey);
+      }
+
+      showToast(currentLang === 'th' ? 'เปลี่ยนภาษาเป็นภาษาไทยแล้ว' : 'Switched language to English');
+    }
+
+    // 4. สลับโหมดมืด / โหมดสว่าง (Dark Mode โทนชมพู-พลัม)
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const switchBtn = document.getElementById('switchThemeBtn');
+      const switchKnob = document.getElementById('switchThemeKnob');
+
+      if (htmlEl.classList.contains('dark')) {
+        htmlEl.classList.remove('dark');
+        if (switchBtn) switchBtn.setAttribute('aria-checked', 'false');
+        if (switchKnob) {
+          switchKnob.classList.remove('translate-x-6');
+          switchKnob.classList.add('translate-x-0');
+          switchKnob.textContent = '🌙';
+        }
+      } else {
+        htmlEl.classList.add('dark');
+        if (switchBtn) switchBtn.setAttribute('aria-checked', 'true');
+        if (switchKnob) {
+          switchKnob.classList.remove('translate-x-0');
+          switchKnob.classList.add('translate-x-6');
+          switchKnob.textContent = '☀️';
+        }
+      }
+    }
+
+    // 5. เปิด/ปิด แถบเปอร์เซ็นต์ระดับทักษะ
+    function toggleSkillBars() {
+      skillsVisible = !skillsVisible;
+      const panel = document.getElementById('skillBarsPanel');
+      const bars = document.querySelectorAll('.skill-bar-fill');
+      const switchBtn = document.getElementById('switchSkillsBtn');
+      const switchKnob = document.getElementById('switchSkillsKnob');
+
+      if (skillsVisible) {
+        panel.classList.remove('hidden');
+        if (switchBtn) {
+          switchBtn.classList.remove('bg-pink-200', 'dark:bg-pink-900');
+          switchBtn.classList.add('bg-[#DB2777]');
+          switchBtn.setAttribute('aria-checked', 'true');
+        }
+        if (switchKnob) {
+          switchKnob.classList.remove('translate-x-0');
+          switchKnob.classList.add('translate-x-6');
+        }
+        bars.forEach(bar => {
+          bar.style.width = '0%';
+          setTimeout(() => {
+            bar.style.width = bar.getAttribute('data-percent');
+          }, 80);
+        });
+      } else {
+        panel.classList.add('hidden');
+        if (switchBtn) {
+          switchBtn.classList.add('bg-pink-200', 'dark:bg-pink-900');
+          switchBtn.classList.remove('bg-[#DB2777]');
+          switchBtn.setAttribute('aria-checked', 'false');
+        }
+        if (switchKnob) {
+          switchKnob.classList.remove('translate-x-6');
+          switchKnob.classList.add('translate-x-0');
+        }
+        bars.forEach(bar => {
+          bar.style.width = '0%';
+        });
+      }
+    }
+
+    // 6. กรองหมวดหมู่ผลงาน (ทั้งหมด / Web & Database / AI & Robotics)
+    function filterProjects(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-[#DB2777]', 'text-white', 'font-semibold');
+        btn.classList.add('bg-[#FCE7F3]', 'dark:bg-pink-950/70', 'text-[#831843]', 'dark:text-pink-200', 'font-medium');
+      });
+
+      btnEl.classList.remove('bg-[#FCE7F3]', 'dark:bg-pink-950/70', 'text-[#831843]', 'dark:text-pink-200', 'font-medium');
+      btnEl.classList.add('active', 'bg-[#DB2777]', 'text-white', 'font-semibold');
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 7. เปิด/ปิด ป๊อปอัปรายละเอียดโปรเจกต์ (Project Detail Modal)
+    function openProjectModal(projectKey) {
+      activeProjectKey = projectKey;
+      renderProjectModal(projectKey);
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderProjectModal(projectKey) {
+      const data = projectsData[projectKey];
+      if (!data) return;
+
+      document.getElementById('modalCategoryBadge').textContent = data.category[currentLang];
+      document.getElementById('modalTitle').textContent = data.title[currentLang];
+      document.getElementById('modalOverview').textContent = data.overview[currentLang];
+
+      const listEl = document.getElementById('modalHighlights');
+      listEl.innerHTML = '';
+      data.highlights[currentLang].forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        listEl.appendChild(li);
+      });
+
+      const tagsEl = document.getElementById('modalTags');
+      tagsEl.innerHTML = '';
+      data.tags.forEach(tag => {
+        const span = document.createElement('span');
+        span.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FCE7F3] dark:bg-pink-950 text-[#831843] dark:text-pink-200 border border-[#FBCFE8] dark:border-pink-800';
+        span.textContent = tag;
+        tagsEl.appendChild(span);
+      });
+
+      document.getElementById('modalGithubLink').href = data.github;
+    }
+
+    function closeProjectModal() {
+      activeProjectKey = null;
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeProjectBackdrop(event) {
+      if (event.target.id === 'projectModal') {
+        closeProjectModal();
+      }
+    }
+
+    // ปิด Modal ด้วยปุ่ม ESC
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (activeProjectKey) closeProjectModal();
+        closeSettingsModal();
+      }
+    });
+
+    // 8. คัดลอกอีเมลแบบ One-Click Copy และคัดลอกข้อมูลสรุปโปรไฟล์เมื่อกดแชร์
+    function copyTextToClipboard(text, successMsg) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast(currentLang === 'th' ? 'ไม่สามารถคัดลอกอัตโนมัติได้' : 'Unable to copy automatically');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function copyEmail() {
+      const emailText = document.getElementById('emailValue').textContent.trim();
+      copyTextToClipboard(
+        emailText,
+        currentLang === 'th' ? `คัดลอกอีเมล ${emailText} แล้ว!` : `Copied ${emailText}!`
+      );
+    }
+
+    function shareProfile() {
+      const summary = currentLang === 'th'
+        ? 'CV / Resume — นางสาว ดวงพร โสมศรีแก้ว (ข้าวปุ้น) | นักศึกษาวิทยาการคอมพิวเตอร์ มทร.ธัญบุรี (RMUTT) | GitHub: github.com/duanngporn-s'
+        : 'CV / Resume — Ms. Duanngporn Somsrikaew (Khao Pun) | Computer Science Student, RMUTT | GitHub: github.com/duanngporn-s';
+      copyTextToClipboard(
+        summary,
+        currentLang === 'th' ? 'คัดลอกข้อมูลสรุปโปรไฟล์สำหรับแชร์แล้ว!' : 'Profile summary copied to clipboard!'
+      );
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
